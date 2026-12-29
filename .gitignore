@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.next/
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+media-src/
+*.tsbuildinfo
+next-env.d.ts
+PROMPT-MAESTRO.md
+.vercel/

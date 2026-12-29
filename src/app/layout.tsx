@@ -19,12 +19,17 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#232E74" };
 
+// DEMO: los links y botones se pueden tocar pero no llevan a ningún lado.
+// Para activarlos al publicar, poner esto en false: los destinos ya están escritos.
+const MUESTRA = true;
+const frenarLinks = `document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&!a.matches(".saltar"))e.preventDefault()});`;
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR" className={`${titulo.variable} ${texto.variable}`} suppressHydrationWarning>
       <body>
         {/* Sin JavaScript no se oculta nada: las entradas solo se activan con esta marca. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.js='';${MUESTRA ? frenarLinks : ""}` }} />
         {children}
       </body>
     </html>

@@ -7,6 +7,7 @@ import { Emblema, Logo } from "./Logo";
 const links = [
   ["Seguros", "#seguros"],
   ["Siniestros", "#siniestros"],
+  ["Cómo trabajamos", "#como-trabajamos"],
   ["Guías", "#guias"],
 ] as const;
 
@@ -15,7 +16,7 @@ export function Header() {
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const leer = () => setBajo(window.scrollY > 40);
+    const leer = () => setBajo(window.scrollY > 60);
     leer();
     window.addEventListener("scroll", leer, { passive: true });
     return () => window.removeEventListener("scroll", leer);
@@ -24,18 +25,27 @@ export function Header() {
   const cerrar = () => menu.current?.close();
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ${bajo ? "bg-primary-dark shadow-[0_1px_0_rgb(255_255_255/.12)]" : ""}`}>
-      <div className={`contenedor flex items-center justify-between transition-[height] duration-300 ${bajo ? "h-16" : "h-20 lg:h-28"}`}>
-        <a href="#inicio" className="rounded-field"><Logo /></a>
+    <>
+    {/* Al compactarse, el margen compensa la altura para que el contenido no se mueva. */}
+    <div role="region" aria-label="Aviso" className="intro-barra bg-primary text-[14px] text-white lg:text-[15px]">
+      <div className="contenedor flex h-10 items-center justify-between gap-4">
+        {/* Acá van teléfono y horario cuando los pase el cliente. */}
+        <p className="max-sm:hidden">Asesores de seguros para personas y empresas</p>
+        <a href="#siniestros" className="subrayado py-2 font-semibold">¿Tuviste un siniestro? Mirá qué hacer</a>
+      </div>
+    </div>
+    <header className={`sticky top-0 z-40 bg-white text-primary transition-[box-shadow,margin] duration-300 ${bajo ? "mb-2 lg:mb-8 shadow-[0_2px_16px_rgb(35_46_116/.14)]" : ""}`}>
+      <div className={`contenedor flex items-center justify-between transition-[height] duration-300 ${bajo ? "h-16 lg:h-[72px]" : "h-[72px] lg:h-[104px]"}`}>
+        <a href="#inicio" className="intro-izq rounded-field"><Logo /></a>
 
-        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Principal" className="intro-nav hidden items-center gap-9 lg:flex">
           {links.map(([t, h]) => (
-            <a key={h} href={h} className="subrayado py-2 text-[17px] font-medium">{t}</a>
+            <a key={h} href={h} className="subrayado py-2 text-base font-medium text-ink hover:text-primary">{t}</a>
           ))}
-          <a href="#cotizar" className="boton boton-claro !min-h-11 !px-6 !text-base">Pedir cotización</a>
+          <a href="#cotizar" className="boton boton-lleno !min-h-11 !px-6 !text-base">Pedir cotización</a>
         </nav>
 
-        <button type="button" className="-mr-2.5 grid size-11 place-items-center lg:hidden" aria-label="Abrir menú" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
+        <button type="button" className="intro-der -mr-2.5 grid size-11 place-items-center lg:hidden" aria-label="Abrir menú" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
           <Icono n="menu" className="size-7" />
         </button>
       </div>
@@ -57,5 +67,6 @@ export function Header() {
         </div>
       </dialog>
     </header>
+    </>
   );
 }

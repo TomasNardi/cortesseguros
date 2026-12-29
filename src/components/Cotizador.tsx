@@ -26,6 +26,8 @@ export function Cotizador() {
   const [enviado, setEnviado] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   const raiz = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [alto, setAlto] = useState(0); // la confirmación ocupa lo mismo que el formulario: nada salta
   const exito = useRef<HTMLHeadingElement>(null);
   const N = productos.length;
   const p = productos[i];
@@ -60,7 +62,7 @@ export function Cotizador() {
     return () => clearTimeout(t);
   }, [i, solo, visible, N]);
 
-  useEffect(() => { if (!enviado) return; exito.current?.focus({ preventScroll: true }); exito.current?.scrollIntoView({ block: "center" }); }, [enviado]);
+  useEffect(() => { if (enviado) exito.current?.focus({ preventScroll: true }); }, [enviado]);
 
   const enviar = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -70,6 +72,7 @@ export function Cotizador() {
     const primero = Object.keys(e)[0];
     if (primero) return (ev.currentTarget.elements.namedItem(primero) as HTMLInputElement).focus();
     // DEMO: los datos no salen del navegador. Acá se conecta el envío real.
+    setAlto(panel.current?.offsetHeight ?? 0);
     setEnviado(String(datos.get("nombre")).trim().split(" ")[0]);
   };
 
@@ -82,9 +85,9 @@ export function Cotizador() {
   );
 
   return (
-    <section ref={raiz} id="cotizar" className="overflow-hidden bg-white py-20 lg:py-32">
+    <section ref={raiz} id="cotizar" className="overflow-hidden bg-white py-14 lg:py-20">
       <svg width="0" height="0" className="absolute" aria-hidden="true"><clipPath id="ventana" clipPathUnits="objectBoundingBox"><path d={VENTANA_UNIDAD} /></clipPath></svg>
-      <div className="contenedor grid gap-12 lg:grid-cols-[500px_1fr] lg:items-center lg:gap-24">
+      <div className="contenedor grid gap-12 lg:grid-cols-[440px_1fr] lg:items-center lg:gap-28">
 
         <div className="orbita" aria-hidden="true" data-reveal>
           <div className="orbita-aro" style={{ transform: `rotate(${(-giros * 360) / N}deg)` }}>
@@ -93,7 +96,7 @@ export function Cotizador() {
             ))}
           </div>
           <div className="orbita-centro">
-            <p className="font-titulo text-[30px] font-normal leading-none text-primary-dark lg:text-4xl">Asegurá tu <strong key={p.id} className="palabra font-bold">{p.tu}</strong></p>
+            <p className="font-titulo text-[30px] font-normal leading-none text-primary-dark lg:text-[32px]">Asegurá tu <strong key={p.id} className="palabra font-bold">{p.tu}</strong></p>
             <div className="orbita-foto">
               {productos.map((x, n) => (
                 <Image key={x.id} src={x.foto} alt="" fill sizes="(max-width: 1023px) 90vw, 340px" style={{ objectPosition: x.foco }} data-activo={n === i} className="object-cover" />
@@ -102,9 +105,9 @@ export function Cotizador() {
           </div>
         </div>
 
-        <div data-reveal>
+        <div data-reveal ref={panel}>
           {enviado ? (
-            <div className="palabra">
+            <div className="palabra !flex flex-col items-start justify-end lg:justify-center" style={{ minHeight: alto }}>
               <span className="grid size-14 place-items-center rounded-full bg-primary text-white"><Icono n="listo" className="size-7" /></span>
               <h2 ref={exito} tabIndex={-1} className="titulo mt-6 outline-none">Gracias, {enviado}</h2>
               <p className="bajada mt-4 max-w-[28em]">Ya tenemos lo necesario para empezar a buscar el seguro para tu {p.tu}. El próximo paso es una charla corta con tu asesor.</p>

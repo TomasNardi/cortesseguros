@@ -3,12 +3,13 @@
 Demo de la home en Next.js, mobile first. `npm install` y `npm run dev` (http://localhost:3100).
 
 - Textos, productos y guías: `src/lib/datos.ts`
-- Colores y animaciones: `src/app/globals.css`
+- Colores y animaciones (incluido el armado al cargar): `src/app/globals.css`
 - Logo vectorizado: `src/lib/logo.ts`
 - Fotos: `public/fotos`, generadas con IA. Se pueden reemplazar por fotos reales con el mismo nombre.
 
 ## Antes de publicar
 
+- Activar los links: hoy no llevan a ningún lado porque es una muestra (`MUESTRA` en `src/app/layout.tsx`).
 - Conectar el formulario: hoy valida y muestra la confirmación, pero no envía nada (`src/components/Cotizador.tsx`).
 - Agregar política de privacidad y consentimiento en el formulario.
 - Completar la matrícula SSN en el footer y los datos de contacto.

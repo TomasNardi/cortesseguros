@@ -1,5 +1,7 @@
 import { Acciones } from "@/components/Acciones";
-import { Cifras } from "@/components/Cifras";
+import { Ayuda } from "@/components/Ayuda";
+import { Banner } from "@/components/Banner";
+import { ComoTrabajamos } from "@/components/ComoTrabajamos";
 import { Cotizador } from "@/components/Cotizador";
 import { Footer } from "@/components/Footer";
 import { Guias } from "@/components/Guias";
@@ -7,8 +9,8 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Movimiento } from "@/components/Movimiento";
 import { Productos } from "@/components/Productos";
+import { Recorrido } from "@/components/Recorrido";
 import { Siniestros } from "@/components/Siniestros";
-import { Ventana } from "@/components/Ventana";
 
 export default function Home() {
   return (
@@ -19,13 +21,15 @@ export default function Home() {
         <Hero />
         <Acciones />
         <Productos />
-        <Ventana />
+        <Recorrido />
+        <Banner />
         <Cotizador />
         <Siniestros />
         <Guias />
-        <Cifras />
+        <ComoTrabajamos />
       </main>
       <Footer />
+      <Ayuda />
       <Movimiento />
     </>
   );

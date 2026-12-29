@@ -1,20 +1,18 @@
 import { siniestros } from "@/lib/datos";
-import { Emblema } from "./Logo";
 import { Tabs } from "./Tabs";
 
 export function Siniestros() {
   return (
-    <section id="siniestros" className="bg-surface-2 py-3 lg:py-6">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-panel bg-primary-dark px-5 py-14 text-white max-sm:mx-3 lg:px-20 lg:py-24">
-        <Emblema className="pointer-events-none absolute -left-64 -top-24 w-[900px] text-white/[.045]" />
-        <div className="relative grid gap-9 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+    <section id="siniestros" className="py-14 lg:py-20">
+      <div className="contenedor">
+        <div className="grid gap-7 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
           <div data-reveal>
             <h2 className="titulo">¿Pasó algo? Empezá por acá</h2>
-            <p className="bajada mt-4 max-w-[24em] !text-white/85">Qué hacer en los primeros minutos, en orden y sin vueltas.</p>
-            <a href="#cotizar" className="boton boton-linea-clara mt-8 max-lg:hidden">Hablar con un asesor</a>
+            <p className="bajada mt-4 max-w-[22em]">Qué hacer en los primeros minutos, en orden.</p>
+            <a href="#cotizar" className="boton boton-linea mt-6 max-lg:hidden">Hablar con un asesor</a>
           </div>
-          <div data-reveal>
-            <Tabs oscuro etiqueta="Qué pasó" tabs={siniestros.map((s) => ({
+          <div data-reveal className="min-w-0 rounded-panel bg-white p-5 pt-3 shadow-[0_10px_30px_-16px_rgb(35_46_116/.3)] lg:p-9 lg:pt-5">
+            <Tabs etiqueta="Qué pasó" tabs={siniestros.map((s) => ({
               nombre: s.nombre,
               panel: (
                 <ol className="pasos">
@@ -22,15 +20,15 @@ export function Siniestros() {
                     <li key={t} style={{ "--i": i } as React.CSSProperties}>
                       <span className="pasos-n">{i + 1}</span>
                       <div>
-                        <h3 className="font-titulo text-[22px] font-semibold leading-tight lg:text-2xl">{t}</h3>
-                        <p className="mt-1.5 leading-normal text-white/85">{d}</p>
+                        <h3 className="font-titulo text-xl font-semibold leading-tight lg:text-[22px]">{t}</h3>
+                        <p className="mt-1 leading-normal text-muted">{d}</p>
                       </div>
                     </li>
                   ))}
                 </ol>
               ),
             }))} />
-            <a href="#cotizar" className="boton boton-linea-clara mt-8 w-full lg:hidden">Hablar con un asesor</a>
+            <a href="#cotizar" className="boton boton-linea mt-8 w-full lg:hidden">Hablar con un asesor</a>
           </div>
         </div>
       </div>
